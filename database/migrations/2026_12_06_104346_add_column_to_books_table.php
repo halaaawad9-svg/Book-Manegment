@@ -13,7 +13,9 @@ return new class extends Migration
     {
         Schema::table('books', function (Blueprint $table) {
             $table->dropColumn('auther');
-    
+            $table->foreignId('author_id')
+                ->after('name')
+                ->constrained('authers');
         });
     }
 
@@ -23,7 +25,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('books', function (Blueprint $table) {
-            //
-        });
+             $table->string('auther');
+    });
     }
 };

@@ -24,7 +24,7 @@ class UpdateBookRequest extends FormRequest
     {
         return [
              'name'=>['required','string'],
-                 'auther'=>['required','string'],
+                 'author-id'=>['required','string'],
                   'discreption'=>['nullable','string'],
             //
         ];

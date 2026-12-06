@@ -8,8 +8,10 @@ class book extends Model
 {
      protected $fillable = [
         'name',
-     'auther',
+     'author_id',
         'discreption',
     ];
-
+public function auther(){
+     return $this->belongsTo(Auther::class,'author_id'); 
+}
 }

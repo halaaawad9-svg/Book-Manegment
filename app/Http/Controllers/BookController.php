@@ -62,4 +62,9 @@ return response()->json($book);
         return response()->json(['message'=>'book deleted successfully']);
         //
     }
+    public function auther($id)
+{
+    $book = book::findOrFail($id);
+    return response()->json($book->auther,);
+}
 }
