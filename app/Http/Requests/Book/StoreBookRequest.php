@@ -26,7 +26,7 @@ class StoreBookRequest extends FormRequest
     {
         return [ 
             'name'=>['required','string'],
-                 'author_id'=>['required','string'],
+                 //'author_id'=>['required','exists:authers,id'],
                   'discreption'=>['nullable','string'],
             //
         ];

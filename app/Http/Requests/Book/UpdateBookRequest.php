@@ -4,6 +4,7 @@ namespace App\Http\Requests\Book;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Exists;
 
 class UpdateBookRequest extends FormRequest
 {
@@ -23,8 +24,8 @@ class UpdateBookRequest extends FormRequest
     public function rules(): array
     {
         return [
-             'name'=>['required','string'],
-                 'author-id'=>['required','string'],
+             'name'=>['sometimes','string'],
+                 'author_id'=>['required','exists:authors,id'],
                   'discreption'=>['nullable','string'],
             //
         ];

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-class Auther extends Model
+class Author extends Model
 {
      protected $fillable = [
      'name',
@@ -13,7 +13,8 @@ class Auther extends Model
      'email',
    ];
    public function books(){
-   return $this->hasMany(book::class,'author_id');
+   return $this->hasMany(Book::class,'author_id');
 }
+
 }
 

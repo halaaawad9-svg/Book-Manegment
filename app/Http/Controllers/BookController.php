@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Book\StoreBookRequest;
 use App\Http\Requests\Book\UpdateBookRequest;
-use App\Models\book;
+use App\Http\Resources\Book\BookResource;
+use App\Models\Book;
 class BookController extends Controller
 {
     /**
@@ -13,9 +14,8 @@ class BookController extends Controller
     public function index()
     {
         
-        $book=book::all();
-return $book;
-return response()->json($book);
+        $books=Book::all();
+return response()->json(BookResource::collection($books));
         //
     }
 
@@ -24,8 +24,8 @@ return response()->json($book);
      */
     public function store(StoreBookRequest $request )
     {
-        $book=book::create($request->validated());
-        return response()->json($book);
+        $book=Book::create($request->validated());
+        return response()->json(new BookResource($book));
         //
     }
 
@@ -34,8 +34,8 @@ return response()->json($book);
      */
     public function show(string $id)
     {
-        $book=book::where('id',$id)->get();
-        return response()->json($book);
+        $book=Book::findOrFail($id);;
+        return response()->json(new BookResource($book));
         
         //
     }
@@ -45,26 +45,20 @@ return response()->json($book);
      */
    public function update(UpdateBookRequest $request, string $id)
    {
-    $book=book::where('id',$id)->firstOrFail();
+    $book=Book::findOrFail($id);
 
     $book->update($request->validated());
-        return response()->json($book);
+        return response()->json(new BookResource($book));
         //
     }
-
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(string $id)
     {
-        $book=book::where('id',$id)->firstOrFail();
+        $book=Book::findOrFail($id);
         $book->delete;
         return response()->json(['message'=>'book deleted successfully']);
         //
     }
-    public function auther($id)
-{
-    $book = book::findOrFail($id);
-    return response()->json($book->auther,);
-}
 }
