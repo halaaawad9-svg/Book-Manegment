@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\AuthorbookController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookCategoryController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/user', function (Request $request) {
@@ -41,3 +43,7 @@ Route::delete('/books/{id}/categories',[BookCategoryController::class,'detach'])
 Route::put('/books/{id}/categories',[BookCategoryController::class,'sync']);
 Route::patch('/books/{id}/categories',[BookCategoryController::class,'syncWithoutDetaching']);
 Route::post('/books/{id}/categories',[BookCategoryController::class,'toggle']);
+//Authn operation
+Route::post('/register',[AuthController::class,'register']);
+Route::post('/login',[AuthController::class,'login']);
+Route::post('/login',[AuthController::class,'login']);
