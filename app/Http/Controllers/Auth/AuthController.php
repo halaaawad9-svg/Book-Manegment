@@ -39,4 +39,8 @@ return response()->json(['message'=>'invalid email or password'],401);
               'token'=>$token,
             ]);
     }
+    public function logout(Request $request){
+      $request->user()->currentAccessToken()->delete();
+      return response()->json(['message'=>'logout successfully']);
+    }
 }
